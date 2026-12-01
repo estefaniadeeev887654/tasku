@@ -1,0 +1,229 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#168454">
+  <meta name="description" content="TaskU, organiza tus tareas escolares.">
+  <title>TaskU | Control de tareas escolares</title>
+ <link rel="stylesheet" href="CSS/tareas.css">
+ <script src="JS/tareas.js" defer></script>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <a href="#" class="brand" aria-label="TaskU inicio">
+        <span class="brand-icon">✓</span>
+        <span>Task<span class="brand-light">U</span></span>
+      </a>
+
+      <p class="menu-label">MENÚ PRINCIPAL</p>
+
+      <nav class="navigation">
+        <button class="nav-item active" data-view="dashboard">
+          <span>▦</span> Panel principal
+        </button>
+        <button class="nav-item" data-view="all">
+          <span>☷</span> Todas las tareas
+        </button>
+        <button class="nav-item" data-view="pending">
+          <span>◷</span> Pendientes
+        </button>
+        <button class="nav-item" data-view="completed">
+          <span>✓</span> Completadas
+        </button>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="sidebar-tip">
+          <span class="tip-icon">🌱</span>
+          <strong>¡Tú puedes!</strong>
+          <p>Un pequeño avance cada día hace la diferencia.</p>
+        </div>
+        <p class="sidebar-footer">TaskU ©️ 2026</p>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">TU ESPACIO ACADÉMICO</p>
+          <h1 id="page-title">Panel principal</h1>
+          <p class="subtitle" id="today-label"></p>
+        </div>
+        <button class="primary-btn" id="add-task-btn">
+          <span>＋</span> Nueva tarea
+        </button>
+      </header>
+
+      <section class="welcome">
+        <div>
+          <p class="welcome-kicker">ORGANIZA · AVANZA · LOGRA</p>
+          <h2>¡Hola, estudiante! 👋</h2>
+          <p>Organiza tus actividades y alcanza tus metas.</p>
+        </div>
+        <div class="welcome-art" aria-hidden="true">📚</div>
+      </section>
+
+      <section class="stats" aria-label="Resumen de tareas">
+        <article class="stat-card">
+          <div class="stat-icon green">☷</div>
+          <p>Total de tareas</p>
+          <strong id="total-count">0</strong>
+          <small>Actividades registradas</small>
+        </article>
+        <article class="stat-card">
+          <div class="stat-icon orange">◷</div>
+          <p>Pendientes</p>
+          <strong id="pending-count">0</strong>
+          <small>Por terminar</small>
+        </article>
+        <article class="stat-card">
+          <div class="stat-icon blue">✓</div>
+          <p>Completadas</p>
+          <strong id="completed-count">0</strong>
+          <small>Actividades finalizadas</small>
+        </article>
+        <article class="stat-card">
+          <div class="stat-icon red">!</div>
+          <p>Vencidas</p>
+          <strong id="overdue-count">0</strong>
+          <small>Pendientes fuera de fecha</small>
+        </article>
+      </section>
+
+      <section class="progress-card">
+        <div class="progress-heading">
+          <div>
+            <h3>Tu progreso académico</h3>
+            <p>¡Cada tarea completada cuenta!</p>
+          </div>
+          <strong id="progress-label">0%</strong>
+        </div>
+        <div
+          class="progress-track"
+          id="progress-track"
+          role="progressbar"
+          aria-label="Progreso de tareas completadas"
+          aria-valuemin="0"
+          aria-valuemax="100"
+          aria-valuenow="0">
+          <div id="progress-bar" class="progress-bar"></div>
+        </div>
+      </section>
+
+      <section class="task-section">
+        <div class="section-heading">
+          <div>
+            <h2 id="list-title">Mis tareas</h2>
+            <p id="list-description">Administra tus actividades escolares.</p>
+          </div>
+          <span class="task-counter" id="visible-count">0 tareas</span>
+        </div>
+
+        <div class="toolbar">
+          <label class="search-box">
+            <span aria-hidden="true">⌕</span>
+            <input id="search-input" type="search"
+              placeholder="Buscar una tarea..." aria-label="Buscar tareas">
+          </label>
+          <select id="subject-filter" aria-label="Filtrar por materia">
+            <option value="">Todas las materias</option>
+          </select>
+          <select id="priority-filter" aria-label="Filtrar por prioridad">
+            <option value="">Todas las prioridades</option>
+            <option value="Alta">Prioridad alta</option>
+            <option value="Media">Prioridad media</option>
+            <option value="Baja">Prioridad baja</option>
+          </select>
+          <select id="sort-filter" aria-label="Ordenar tareas">
+            <option value="date">Por fecha</option>
+            <option value="priority">Por prioridad</option>
+            <option value="created">Más recientes</option>
+          </select>
+        </div>
+
+        <div class="task-list" id="task-list" aria-live="polite"></div>
+      </section>
+
+      <footer class="main-footer">
+        Hecho para aprender y organizarte mejor. <strong>TaskU 🌿</strong>
+      </footer>
+    </main>
+  </div>
+
+  <dialog id="task-dialog" class="task-dialog">
+    <form id="task-form">
+      <div class="dialog-heading">
+        <div>
+          <p class="eyebrow">ORGANIZA TU TIEMPO</p>
+          <h2 id="dialog-title">Nueva tarea</h2>
+        </div>
+        <button type="button" id="close-dialog"
+          class="close-btn" aria-label="Cerrar formulario">✕</button>
+      </div>
+
+      <input type="hidden" id="task-id">
+
+      <label for="task-title">Nombre de la tarea *</label>
+      <input id="task-title" name="title" type="text"
+        maxlength="100" placeholder="Ej. Investigación de biología" required>
+
+      <label for="task-subject">Materia *</label>
+      <input id="task-subject" name="subject" type="text"
+        maxlength="60" list="subject-options"
+        placeholder="Ej. Biología" required>
+      <datalist id="subject-options">
+        <option value="Matemáticas">
+        <option value="Programación">
+        <option value="Inglés">
+        <option value="Historia">
+        <option value="Biología">
+        <option value="Física">
+        <option value="Español">
+      </datalist>
+
+      <label for="task-description">Descripción</label>
+      <textarea id="task-description" name="description"
+        maxlength="500" rows="3"
+        placeholder="Detalles de la actividad..."></textarea>
+
+      <div class="form-row">
+        <div>
+          <label for="task-date">Fecha de entrega *</label>
+          <input id="task-date" name="date" type="date" required>
+        </div>
+        <div>
+          <label for="task-priority">Prioridad</label>
+          <select id="task-priority" name="priority">
+            <option value="Media">Media</option>
+            <option value="Alta">Alta</option>
+            <option value="Baja">Baja</option>
+          </select>
+        </div>
+      </div>
+
+      <label for="task-status">Estado</label>
+      <select id="task-status" name="status">
+        <option value="Pendiente">Pendiente</option>
+        <option value="En proceso">En proceso</option>
+        <option value="Completada">Completada</option>
+      </select>
+
+      <p class="form-error" id="form-error" role="alert"></p>
+
+      <div class="dialog-actions">
+        <button type="button" id="cancel-btn" class="secondary-btn">
+          Cancelar
+        </button>
+        <button type="submit" class="primary-btn" id="save-btn">
+          Guardar tarea
+        </button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
